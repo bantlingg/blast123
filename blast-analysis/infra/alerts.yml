@@ -1,0 +1,34 @@
+groups:
+  - name: blast_analysis
+    rules:
+      - alert: ProcessingJobStuck
+        expr: time() - blast_job_last_updated_timestamp > 900
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "ProcessingJob stuck for >15 minutes"
+
+      - alert: MLServiceDown
+        expr: up{job="ml-service"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ML Inference Service is unreachable"
+
+      - alert: QueueDepthHigh
+        expr: celery_queue_length{queue="default"} > 50
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Celery queue depth exceeds 50 tasks"
+
+      - alert: JobFailureRateHigh
+        expr: rate(blast_job_failures_total[5m]) / rate(blast_jobs_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Job failure rate exceeds 10%"

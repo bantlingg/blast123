@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go build ./...)",
+      "Bash(go test ./...)",
+      "Bash(go vet ./...)",
+      "Bash(go run cmd/api/main.go)",
+      "Bash(goose*)",
+      "Bash(docker exec infra-postgres-1*)",
+      "Bash(docker exec infra-redis-1*)",
+      "Bash(~/.local/bin/mc*)",
+      "Bash(celery -A app.celery_app inspect*)",
+      "Bash(celery -A app.celery_app status*)",
+      "Bash(curl http://localhost:*)",
+      "Bash(python3 -m pytest*)",
+      "Bash(python -m pytest*)",
+      "Bash(grep*)",
+      "Bash(find . *)",
+      "Bash(cat infra/migrations/*)",
+      "Bash(ls *)"
+    ]
+  }
+}
