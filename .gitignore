@@ -1,0 +1,28 @@
+# JWT keys — never commit
+keys/
+
+# Go
+backend/.env
+backend/bin/
+backend/tmp/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+workers/.env
+ml-service/.env
+
+# Flutter
+flutter-app/.dart_tool/
+flutter-app/build/
+flutter-app/.flutter-plugins
+flutter-app/.flutter-plugins-dependencies
+
+# Docker volumes (if mounted locally)
+.data/
+
+# OS
+.DS_Store
+*.swp
